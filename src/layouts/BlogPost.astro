@@ -73,12 +73,13 @@ const dateStr = post.data.published.toISOString().slice(0, 10).replace(/-/g, '.'
 <style>
   .article-grid {
     display: grid;
-    grid-template-columns: 1fr 240px;
+    grid-template-columns: minmax(0, 1fr) 240px;
     gap: 32px;
     align-items: start;
     margin-top: 2.5em;
   }
   .article {
+    min-width: 0;
     padding: 1.75em 2em;
   }
 
@@ -176,6 +177,11 @@ const dateStr = post.data.published.toISOString().slice(0, 10).replace(/-/g, '.'
     margin: 1.375em 0 0.625em;
   }
   .article-body :global(p) { margin: 0.625em 0; }
+  .article-body :global(img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
   .article-body :global(a) { color: var(--cyan); border-bottom: 1px solid rgba(34,211,238,0.25); }
   .article-body :global(ul),
   .article-body :global(ol) { margin: 0.75em 0 0.75em 1.375em; }
